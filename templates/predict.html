@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Grade - EdPredict</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/style.css') }}">
+</head>
+<body>
+    {% include 'includes/user_navbar.html' %}
+
+    <div class="container py-5 mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header border-0 pb-0">
+                        <h5><i class="bi bi-magic text-primary"></i> ML Prediction</h5>
+                        <p>Enter current metrics to predict the final grade.</p>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="{{ url_for('predict') }}">
+                            <div class="mb-3">
+                                <label class="form-label">Select Student</label>
+                                <select name="student_id" class="form-select" required>
+                                    <option value="">-- Choose Student --</option>
+                                    {% for student in students %}
+                                    <option value="{{ student.id }}">{{ student.name }} ({{ student.roll_number }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Attendance (%)</label>
+                                    <input type="number" step="0.1" name="attendance" class="form-control" placeholder="0-100" min="0" max="100" required>
+
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Quiz (0-100)</label>
+                                    <input type="number" step="0.1" name="quiz" class="form-control" placeholder="0-100" min="0" max="100" required>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Assignment (0-100)</label>
+                                    <input type="number" step="0.1" name="assignment" class="form-control" placeholder="0-100" min="0" max="100" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Midterm (0-100)</label>
+                                    <input type="number" step="0.1" name="midterm" class="form-control" placeholder="0-100" min="0" max="100" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Run AI Prediction</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            {% if result %}
+            <div class="col-md-5">
+                <div class="result-box">
+                    <h6 class="text-muted text-uppercase fw-bold mb-1">Prediction For</h6>
+                    <h4 class="text-white mb-4">{{ result.student_name }}</h4>
+                    
+                    <div class="d-inline-block">
+                        <span class="badge badge-grade 
+                            {% if result.grade == 'A' %}badge-success
+                            {% elif result.grade == 'B' %}badge-primary
+                            {% elif result.grade == 'C' %}badge-warning
+                            {% elif result.grade == 'D' %}badge-info
+                            {% else %}badge-danger{% endif %}
+                        " style="font-size: 4rem; padding: 10px 40px; border-radius: 20px;">{{ result.grade }}</span>
+                    </div>
+                    
+                    <h2 class="percentage-display mt-4">{{ result.percentage }}%</h2>
+                    
+                    <div class="marks-breakdown">
+                        <div class="mark-item">
+                            <div class="label">Attendance</div>
+                            <div class="value">{{ result.attendance }}%</div>
+                        </div>
+                        <div class="mark-item">
+                            <div class="label">Quiz</div>
+                            <div class="value">{{ result.quiz }}</div>
+                        </div>
+                        <div class="mark-item">
+                            <div class="label">Assignment</div>
+                            <div class="value">{{ result.assignment }}</div>
+                        </div>
+                        <div class="mark-item">
+                            <div class="label">Midterm</div>
+                            <div class="value">{{ result.midterm }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                        <small class="text-muted"><i class="bi bi-cpu"></i> Generated by Random Forest Model</small>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

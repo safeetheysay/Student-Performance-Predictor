@@ -1,0 +1,104 @@
+<style>
+    .navbar-custom {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 50px;
+        padding: 10px 28px;
+        position: absolute;
+        width: 50%; /* Restored wide length */
+        min-width: 400px;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .navbar-custom .navbar-brand { color: #fff !important; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; }
+    .navbar-custom .nav-link { color: #bfdbfe !important; font-weight: 600; border-radius: 20px; padding: 10px 18px !important; transition: all 0.3s; font-size: 1rem; }
+    
+    .navbar-custom .dropdown-menu { 
+        border-radius: 16px; 
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+        border: 1px solid rgba(255,255,255,0.1); 
+        margin-top: 15px; 
+        padding: 8px;
+        background-color: #1e3a8a;
+        width: 200px;
+    }
+    .navbar-custom .dropdown-item { 
+        padding: 12px 20px; 
+        font-weight: 500; 
+        border-radius: 8px; 
+        font-size: 0.95rem; 
+        color: #bfdbfe;
+        transition: 0.2s;
+    }
+    .navbar-custom .dropdown-item:hover {
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+    }
+
+    .navbar-custom .btn-register { 
+        background: #6366f1; 
+        color: #fff; 
+        border-radius: 25px; 
+        padding: 10px 24px; 
+        font-weight: 700; 
+        border: none; 
+        transition: 0.3s; 
+        font-size: 1rem; 
+        box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+    .navbar-custom .btn-register:hover { 
+        background: #4f46e5; 
+        transform: translateY(-2px); 
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    }
+    
+    .navbar-custom .container { padding: 0; }
+    
+    @media (max-width: 768px) {
+        .navbar-custom { width: 90%; min-width: unset; left: 5%; transform: none; }
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+            <i class="bi bi-cpu-fill"></i> EdPredict
+        </a>
+        
+        <div class="dropdown">
+            <a class="btn-register text-decoration-none dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Get Started
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="{{ url_for('index') }}"><i class="bi bi-house me-2"></i> Home</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('login') }}"><i class="bi bi-box-arrow-in-right me-2"></i> Login</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('register') }}"><i class="bi bi-person-plus me-2"></i> Register</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Select all elements with the class 'alert'
+        const alerts = document.querySelectorAll('.alert');
+        
+        alerts.forEach(function(alert) {
+            // Wait 5 seconds (5000 milliseconds)
+            setTimeout(function() {
+                // Add a smooth CSS transition for fading out
+                alert.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                alert.style.opacity = "0";
+                alert.style.transform = "translateY(-10px)";
+                
+                // Wait for the fade animation to finish, then remove the element from the DOM
+                setTimeout(function() {
+                    alert.remove();
+                }, 500); 
+            }, 5000);
+        });
+    });
+</script>

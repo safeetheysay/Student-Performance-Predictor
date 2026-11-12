@@ -1,0 +1,101 @@
+<style>
+    .navbar-custom {
+        background: #0f172a;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 50px;
+        padding: 10px 28px;
+        width: 50%; /* Restored wide length */
+        min-width: 400px;
+        margin: 20px auto;
+        position: sticky;
+        top: 20px;
+        z-index: 1000;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .navbar-custom .navbar-brand { color: #fff !important; font-weight: 800; font-size: 1.25rem; }
+    .navbar-custom .nav-link { color: #94a3b8 !important; font-weight: 500; padding: 10px 18px !important; transition: 0.2s; font-size: 1rem;}
+    
+    .navbar-custom .dropdown-menu { 
+        border-radius: 16px; 
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+        border: 1px solid rgba(255,255,255,0.1); 
+        margin-top: 15px; 
+        padding: 8px;
+        background-color: #0f172a;
+        width: 220px;
+    }
+    .navbar-custom .dropdown-item { 
+        padding: 12px 20px; 
+        font-weight: 500; 
+        border-radius: 8px; 
+        font-size: 0.95rem; 
+        color: #cbd5e1;
+        transition: 0.2s;
+    }
+    .navbar-custom .dropdown-item:hover {
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+    }
+
+    .navbar-custom .user-pill { 
+        background: rgba(255,255,255,0.15); 
+        border-radius: 25px; 
+        padding: 10px 24px !important; 
+        color: #fff !important; 
+        transition: 0.2s;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    .navbar-custom .user-pill:hover { background: rgba(255,255,255,0.25); }
+    
+    .navbar-custom .container { padding: 0; }
+    
+    @media (max-width: 768px) {
+        .navbar-custom { width: 90%; min-width: unset; }
+    }
+</style>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('dashboard') }}">
+            <i class="bi bi-cpu-fill text-primary"></i> EdPredict
+        </a>
+        
+        <!-- Dropdown -->
+        <div class="dropdown">
+            <a class="nav-link dropdown-toggle user-pill" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i> {{ session.get('username') }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                <li><a class="dropdown-item" href="{{ url_for('dashboard') }}"><i class="bi bi-grid-1x2 me-2"></i> Dashboard</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('add_student') }}"><i class="bi bi-person-plus me-2"></i> Add Student</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('predict') }}"><i class="bi bi-magic me-2"></i> Predict Grade</a></li>
+                <li><hr class="dropdown-divider" style="border-color: rgba(255,255,255,0.1);"></li>
+                <li><a class="dropdown-item text-danger" href="{{ url_for('logout') }}"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Select all elements with the class 'alert'
+        const alerts = document.querySelectorAll('.alert');
+        
+        alerts.forEach(function(alert) {
+            // Wait 5 seconds (5000 milliseconds)
+            setTimeout(function() {
+                // Add a smooth CSS transition for fading out
+                alert.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+                alert.style.opacity = "0";
+                alert.style.transform = "translateY(-10px)";
+                
+                // Wait for the fade animation to finish, then remove the element from the DOM
+                setTimeout(function() {
+                    alert.remove();
+                }, 500); 
+            }, 5000);
+        });
+    });
+</script>

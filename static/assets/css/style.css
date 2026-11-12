@@ -1,0 +1,298 @@
+/* =========================================
+   GLOBAL DARK THEME & BACKGROUND
+========================================= */
+:root {
+    --bg-body: #0b0f19;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ambient glow spots */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    pointer-events: none;
+}
+body::before {
+    width: 500px; height: 500px;
+    background: rgba(99, 102, 241, 0.15);
+    top: -150px; right: -150px;
+}
+body::after {
+    width: 600px; height: 600px;
+    background: rgba(59, 130, 246, 0.1);
+    bottom: -200px; left: -200px;
+}
+
+/* Layout Utilities */
+.full-center {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 20px;
+    padding: 20px;
+}
+
+/* =========================================
+   GLASS CARDS
+========================================= */
+.card {
+    background: var(--card-bg) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    color: var(--text-main);
+}
+
+.card-header {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border);
+    padding: 24px;
+    color: #fff;
+}
+
+.card-header h5, .card-header h4 {
+    color: #fff;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-header p {
+    color: var(--text-muted);
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+/* =========================================
+   FORMS & INPUTS (Dark Mode Overrides)
+========================================= */
+.form-label {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.form-control, .form-select {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border: 1px solid var(--border) !important;
+    color: #fff !important;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(15, 23, 42, 1) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2) !important;
+    color: #fff !important;
+}
+
+.form-control::placeholder { color: #475569; }
+.form-select option { background: #0f172a; color: #fff; }
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px 24px;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--primary) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.1) !important;
+    border: none !important;
+    color: #fff !important;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2) !important; }
+
+.btn-info {
+    background: rgba(59, 130, 246, 0.2) !important;
+    border: none !important;
+    color: #60a5fa !important;
+}
+.btn-info:hover { background: rgba(59, 130, 246, 0.3) !important; }
+
+.btn-block { width: 100%; }
+
+/* =========================================
+   TABLES & BADGES
+========================================= */
+.table-responsive {
+    border-radius: 12px;
+    background: transparent;
+}
+
+.table { 
+    margin-bottom: 0; 
+    color: var(--text-main) !important; 
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-main);
+    --bs-table-hover-bg: rgba(255,255,255,0.02);
+}
+
+.table thead th {
+    background: rgba(15, 23, 42, 0.9) !important;
+    color: var(--text-muted) !important;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px;
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.table tbody td {
+    background: transparent !important;
+    padding: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+    vertical-align: middle;
+    color: #fff !important;
+}
+
+.table tbody tr:last-child td { border-bottom: none !important; }
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+.badge-secondary { background: rgba(255,255,255,0.1); color: #fff; }
+.badge-success { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.badge-primary { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+.badge-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.badge-info { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+.badge-danger { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+/* Alerts */
+.alert { border-radius: 12px; border: none; font-weight: 500; }
+.alert-success { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+.alert-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+.alert-warning { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+.alert-info { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+/* =========================================
+   DASHBOARD SIDEBAR
+========================================= */
+.sidebar-menu {
+    background: var(--card-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sidebar-menu .list-group-item {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 16px 20px;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.sidebar-menu .list-group-item:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+.sidebar-menu .list-group-item.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary);
+    border-left-color: var(--primary);
+}
+
+/* Predict Result Box */
+.result-box {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid var(--border);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.percentage-display { font-size: 3rem; font-weight: 800; color: #fff; margin: 15px 0; }
+.marks-breakdown { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
+.mark-item { background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--border); text-align: left; }
+.mark-item .label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+.mark-item .value { font-weight: 700; color: #fff; font-size: 1.2rem; margin-top: 4px; }
+
+/* Student Info Grid */
+.student-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    background: rgba(15, 23, 42, 0.5);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.student-info .label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+.student-info .value { font-weight: 700; color: #fff; font-size: 1.1rem; margin-top: 4px; }
+
+/* Utilities */
+.text-muted { color: var(--text-muted) !important; }
+.empty-state { text-align: center; padding: 40px 20px; }
+.empty-state i { font-size: 4rem; color: #334155; margin-bottom: 15px; display: block; }
+.login-links { text-align: center; margin-top: 20px; }
+.login-links a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.login-links a:hover { text-decoration: underline; }
+
+/* Force all text inside the table and cards to be white */
+.card, .table, .table tbody td, .table thead th {
+    color: #f8fafc !important;
+}
